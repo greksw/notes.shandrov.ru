@@ -4,7 +4,7 @@ description: "Практический кейс Veyon 4.11.3–4.11.4 на Windo
 category: "Windows"
 tags: ["veyon", "rdp", "interception", "windows", "active-directory", "gpo", "powershell", "upperfilters", "troubleshooting", "scheduled-tasks", "kaspersky"]
 published: 2026-10-29
-updated: 2026-10-29
+updated: 2026-12-16
 status: current
 testedOn: ["Veyon 4.11.3–4.11.4", "Windows 10 22H2", "Active Directory", "PowerShell 5.1", "Group Policy Preferences", "Windows OpenSSH"]
 featured: false
@@ -314,3 +314,13 @@ schtasks.exe /Query /S PC-TEST-01 /TN 'Veyon-AutoDeploy' /FO LIST /V
 - [Veyon — Release notes](https://docs.veyon.io/en/latest/admin/release-notes.html)
 - [Microsoft — Remote Desktop disconnected errors](https://learn.microsoft.com/en-us/troubleshoot/windows-server/remote/troubleshoot-remote-desktop-disconnected-errors)
 - [Предыдущий кейс: Veyon, AD и GPO](/ru/notes/windows/veyon-workgroup-ad-authentication-gpo-diagnostics/)
+
+## Production follow-up — декабрь 2026
+
+После описанной диагностики был реализован **Fleet v1.6** — контролируемая миграция Veyon 4.11.3/4.11.4 на закреплённую 4.11.6 с поэтапным удалением Interception, независимым аудитом и перезагрузками только после проверки пользовательских сеансов. К 16.12.2026 в целевой группе **82/82 компьютера** получили накопленное подтверждение `Success / Verified`.
+
+В окончательной проверке учитывались два корректных исхода для служб Interception: `Stopped` и `NotInstalled` (служба удалена; ошибка `sc query` 1060). Отсутствие службы признаётся лишь после *успешного* CIM-запроса: недоступный ПК не становится автоматически `Verified`. При штатном удалении на отдельных станциях был код завершения деинсталлятора `1`; решение о продолжении принималось по проверке `UpperFilters` и состоянию после перезагрузки, а не по коду как таковому.
+
+**Эта миграция подтверждает корректность установленной версии, службы и фильтров на момент проверок, но не доказывает окончательного устранения всех RDP-инцидентов.** Для этого необходим отдельный период наблюдения.
+
+[Подробный кейс: Veyon Fleet v1.6 и миграция 82 рабочих станций](/ru/notes/windows/veyon-fleet-v16-controlled-migration/).
