@@ -4,7 +4,7 @@ description: "A Windows Veyon 4.11.3–4.11.4 case study: intermittent RDP black
 category: "Windows"
 tags: ["veyon", "rdp", "interception", "windows", "active-directory", "gpo", "powershell", "upperfilters", "troubleshooting", "scheduled-tasks", "kaspersky"]
 published: 2026-10-29
-updated: 2026-10-29
+updated: 2026-12-16
 status: current
 testedOn: ["Veyon 4.11.3–4.11.4", "Windows 10 22H2", "Active Directory", "PowerShell 5.1", "Group Policy Preferences", "Windows OpenSSH"]
 featured: false
@@ -310,3 +310,13 @@ Checklist:
 - [Veyon — Release notes](https://docs.veyon.io/en/latest/admin/release-notes.html)
 - [Microsoft — Remote Desktop disconnected errors](https://learn.microsoft.com/en-us/troubleshoot/windows-server/remote/troubleshoot-remote-desktop-disconnected-errors)
 - [Related case: Veyon, Active Directory and GPO](/notes/windows/veyon-workgroup-ad-authentication-gpo-diagnostics/)
+
+## Production follow-up — December 2026
+
+The investigation led to **Fleet v1.6**, a controlled Veyon 4.11.3/4.11.4 to pinned 4.11.6 migration with staged Interception removal, user-session-aware reboots and an independent audit. By 16 December, **82/82 in-scope machines** had a cumulative `Success / Verified` record.
+
+The final audit correctly accepts two possible post-uninstall service states: `Stopped` and `NotInstalled` (`sc query` error 1060), but only treats absence as valid after a successful CIM query. One machine's official driver uninstaller returned code `1`; operators relied on class-filter verification and the subsequent boot, not that exit code alone.
+
+**The rollout proves the version, service and driver-filter state at verification time, not that all RDP incidents are permanently eliminated.** Longer-term observation remains a separate task.
+
+[Full case study: Veyon Fleet v1.6 across 82 endpoints](/notes/windows/veyon-fleet-v16-controlled-migration/).

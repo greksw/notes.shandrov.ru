@@ -258,3 +258,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Veyon-Diagnostics.ps1 
 - [Veyon: Access control rules](https://docs.veyon.io/en/latest/admin/access-control-rules.html)
 - [Veyon: Troubleshooting](https://docs.veyon.io/en/latest/admin/troubleshooting.html)
 - [Veyon: Command line interface](https://docs.veyon.io/en/latest/admin/cli.html)
+
+## Продолжение: управляемая миграция Veyon 4.11.6
+
+В декабре 2026 года задача доставки Veyon через AD/GPO была развита до **Fleet v1.6**: компьютерная GPO с PowerShell Startup Script под SYSTEM, автомат состояний для удаления Interception, проверка целостности пакета, контролируемые перезагрузки и независимый CSV-аудит. К 16.12.2026 все **82 компьютера целевой группы** получили накопленное подтверждение `Success / Verified`; ранее исключённый 32-битный компьютер не входил в эту группу. Это не означает одновременную доступность всех ПК в одном опросе.
+
+[Схема, этапы и результаты Fleet v1.6](/ru/notes/windows/veyon-fleet-v16-controlled-migration/).

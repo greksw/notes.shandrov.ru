@@ -252,3 +252,9 @@ The **[history/](https://github.com/greksw/veyon-gpo-deployment/tree/main/histor
 - [Veyon: Access control rules](https://docs.veyon.io/en/latest/admin/access-control-rules.html)
 - [Veyon: Troubleshooting](https://docs.veyon.io/en/latest/admin/troubleshooting.html)
 - [Veyon: Command line interface](https://docs.veyon.io/en/latest/admin/cli.html)
+
+## Follow-up: controlled migration to Veyon 4.11.6
+
+In December 2026, the earlier AD/GPO deployment evolved into **Fleet v1.6**: Computer Startup PowerShell under SYSTEM, a reboot-aware Interception removal state machine, pinned package integrity, and read-only CSV audits. By 16 December, **82/82 in-scope endpoints** had cumulative `Success / Verified` evidence. One unsupported 32-bit endpoint had been excluded and is not included in that count. The result is not a claim that every machine was simultaneously online.
+
+[Architecture, stages and outcome of Fleet v1.6](/notes/windows/veyon-fleet-v16-controlled-migration/).
