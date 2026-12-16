@@ -9,6 +9,7 @@ status: current
 testedOn: ["Debian 13", "Restic 0.18.0", "TrueNAS SCALE 25.10.8", "Restic REST Server 0.15.0", "Nginx 1.20.1", "systemd", "OpenZFS"]
 featured: false
 lang: ru
+translationKey: "storage-backup/restic-truenas-scale-append-only-zfs-nginx"
 ---
 
 ## Задача и границы результата
