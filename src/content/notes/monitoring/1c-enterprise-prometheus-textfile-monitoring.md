@@ -4,12 +4,14 @@ description: "A production-backed 1C:Enterprise 8 monitoring pattern using a sys
 category: "Monitoring & Security"
 tags: ["1c", "prometheus", "node-exporter", "grafana", "systemd", "monitoring"]
 published: 2026-09-16
-updated: 2026-09-16
+updated: 2026-12-19
 status: current
 testedOn: ["AlmaLinux 9.8", "1C:Enterprise 8.3.27.2325", "node_exporter textfile collector", "Prometheus", "Grafana"]
 featured: true
 translationKey: "monitoring/1c-enterprise-prometheus-textfile-monitoring"
 ---
+
+> **Follow-up, December 19, 2026:** after the 8.5 pilot was added, this design evolved into collector 2.0.0 with per-instance metrics. See [monitoring parallel 1C clusters with Prometheus](/notes/monitoring/1c-multi-cluster-prometheus-monitoring/). The original single-instance baseline is retained below.
 
 ## Context
 
