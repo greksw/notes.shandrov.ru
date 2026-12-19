@@ -4,13 +4,15 @@ description: "Production-схема развёртывания 1С:Предпр�
 category: "Приложения и сервисы"
 tags: ["1c", "postgresql", "postgres-pro", "apache", "almalinux", "erp"]
 published: 2026-09-16
-updated: 2026-09-16
+updated: 2026-12-19
 status: current
 testedOn: ["AlmaLinux 9.8", "1С:Предприятие 8.3.27", "Postgres Pro 1C 17.10", "Apache 2.4.62"]
 featured: true
 lang: ru
 translationKey: "applications/1c8-postgres-apache-almalinux"
 ---
+
+> **Продолжение, 19 декабря 2026:** действующий контур 8.3 дополнен отдельным пилотом 8.5. См. [параллельные кластеры и безопасный пилот 1С 8.3/8.5](/ru/notes/applications/1c83-1c85-parallel-clusters-almalinux/). Ниже сохранён исходный baseline 8.3.
 
 ## Контекст
 

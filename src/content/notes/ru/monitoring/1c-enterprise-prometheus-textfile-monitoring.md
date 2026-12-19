@@ -4,13 +4,15 @@ description: "Production-схема мониторинга 1С:Предприя�
 category: "Мониторинг и безопасность"
 tags: ["1c", "prometheus", "node-exporter", "grafana", "systemd", "monitoring"]
 published: 2026-09-16
-updated: 2026-09-16
+updated: 2026-12-19
 status: current
 testedOn: ["AlmaLinux 9.8", "1C:Enterprise 8.3.27.2325", "node_exporter textfile collector", "Prometheus", "Grafana"]
 featured: true
 lang: ru
 translationKey: "monitoring/1c-enterprise-prometheus-textfile-monitoring"
 ---
+
+> **Продолжение, 19 декабря 2026:** после добавления 8.5 схема эволюционировала до collector 2.0.0 с раздельными метриками экземпляров. См. [мониторинг параллельных кластеров 1С через Prometheus](/ru/notes/monitoring/1c-multi-cluster-prometheus-monitoring/). Ниже сохранён исходный single-instance baseline.
 
 ## Контекст
 
