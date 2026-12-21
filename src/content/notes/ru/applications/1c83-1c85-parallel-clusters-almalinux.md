@@ -4,7 +4,7 @@ description: "Практический кейс совместного запу�
 category: "Приложения и сервисы"
 tags: ["1c","almalinux","systemd","postgres-pro","rds","licensing","migration","operations"]
 published: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-21
 status: current
 testedOn: ["AlmaLinux 9","1C:Enterprise 8.3.27.2325","1C:Enterprise 8.5.4.2072","Postgres Pro 1C 17","Windows Server 2022 RDS"]
 featured: false
@@ -252,6 +252,9 @@ systemctl is-active postgrespro-1c-17.service
 Следующий связанный шаг — [раздельный мониторинг кластеров и компонентов 1С с Prometheus](/ru/notes/monitoring/1c-multi-cluster-prometheus-monitoring/).
 
 Полная миграция ИБ, нагрузочное тестирование, исчерпывающая лицензионная приёмка и проверка прикладных интеграций требуют самостоятельного решения.
+
+
+Продолжение кейса (21.12.2026): [диагностика зависаний, CPU, лицензий, COM и RAS после совместного запуска](/ru/notes/applications/1c83-1c85-parallel-troubleshooting/).
 
 ## Ссылки
 
