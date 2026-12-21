@@ -4,7 +4,7 @@ description: "A case study on running 8.3.27 and 8.5.4 side by side with separat
 category: "Applications & Services"
 tags: ["1c","almalinux","systemd","postgres-pro","rds","licensing","migration","operations"]
 published: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-21
 status: current
 testedOn: ["AlmaLinux 9","1C:Enterprise 8.3.27.2325","1C:Enterprise 8.5.4.2072","Postgres Pro 1C 17","Windows Server 2022 RDS"]
 featured: false
@@ -252,6 +252,9 @@ The working parallel environment was established:
 The next stage is [separate cluster and component monitoring with Prometheus](/notes/monitoring/1c-multi-cluster-prometheus-monitoring/).
 
 Full infobase migration, load testing, comprehensive licensing acceptance and testing of application integrations remain separate work.
+
+
+Follow-up case (2026-12-21): [troubleshooting hangs, CPU, licensing, COM and RAS after the parallel deployment](/notes/applications/1c83-1c85-parallel-troubleshooting/).
 
 ## References
 
