@@ -6,7 +6,7 @@ const notes = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    category: z.string(),
+    category: z.string().transform(value => value === 'Storage and Backup' ? 'Storage & Backup' : value),
     tags: z.array(z.string()).default([]),
     published: z.coerce.date(),
     updated: z.coerce.date(),

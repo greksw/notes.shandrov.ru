@@ -42,3 +42,12 @@ The deployment workflow is intentionally manual (`workflow_dispatch`) until DNS,
 ## License
 
 No license has been selected yet.
+
+## Static SEO checks
+
+Run `npm ci` and `npm run build` with Node 24 and Python 3.10+.
+The final step checks generated HTML against the Astro sitemap, validates
+canonical URLs, H1, robots and reciprocal language links, and reports local
+directory links that need review. It publishes a direct `/sitemap.xml`
+while preserving `/sitemap-index.xml` and `/sitemap-0.xml`.
+Only content with a documented modification date gets a lastmod value.

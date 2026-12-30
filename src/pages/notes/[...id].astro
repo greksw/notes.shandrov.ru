@@ -1,23 +1,18 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
+import { notePaths } from '../../lib/notePaths';
+
 export async function getStaticPaths() {
-  const notes = await getCollection('notes', ({ data }) => data.lang === 'en');
-  const translations = await getCollection('notes', ({ data }) => data.lang === 'ru');
-  return notes.map((note) => {
-    const key = note.data.translationKey ?? note.id;
-    const translation = translations.find((item) => item.data.translationKey === key);
-    const alternateHref = translation ? `/ru/notes/${translation.id.replace(/^ru\//, '')}/` : '/ru/';
-    return { params: { id: note.id }, props: { note, alternateHref } };
-  });
+  return notePaths('en');
 }
 
-const { note, alternateHref } = Astro.props;
+const { note, alternateHref, related } = Astro.props;
 const { Content } = await render(note);
 ---
 
-<BaseLayout title={`${note.data.title} · Tudor Shandrov`} description={note.data.description} lang="en" alternateHref={alternateHref}>
+<BaseLayout title={`${note.data.title} · Tudor Shandrov`} description={note.data.description} lang="en" alternateHref={alternateHref} article={note.data}>
   <article class="article">
     <a href="/notes/">← All notes</a>
     <div class="eyebrow" style="margin-top:32px">{note.data.category}</div>
@@ -30,5 +25,11 @@ const { Content } = await render(note);
     </div>
     {note.data.testedOn.length > 0 && <p class="notice"><strong>Tested on:</strong> {note.data.testedOn.join(' · ')}</p>}
     <Content />
+    {related.length > 0 && (
+      <aside>
+        <h2>Related notes</h2>
+        <ul>{related.map(({ href, title }) => <li><a href={href}>{title}</a></li>)}</ul>
+      </aside>
+    )}
   </article>
 </BaseLayout>
