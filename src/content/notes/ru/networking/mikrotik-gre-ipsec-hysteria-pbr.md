@@ -9,6 +9,7 @@ status: lab
 testedOn: ["RouterOS 7.24.6"]
 featured: false
 lang: ru
+translationKey: "networking/mikrotik-gre-ipsec-hysteria-pbr"
 ---
 
 **GRE поверх IPsec между MikroTik: вывод отдельных ресурсов филиала через Hysteria другой площадки**

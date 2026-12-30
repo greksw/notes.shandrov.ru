@@ -42,7 +42,7 @@ Linux: Python 3.12 + KlAkOAPI
 
 Сбор выполнялся в контексте удалённой диагностики Network Agent. Для модуля использовались поля `DeviceLocator`, `BankLabel`, `Manufacturer`, `PartNumber`, `Capacity`, `SMBIOSMemoryType`, `Speed` и `ConfiguredClockSpeed`.
 
-Упрощённый фрагмент (полный обезличенный комплект скриптов будет опубликован отдельно после ревизии):
+Упрощённый фрагмент коллектора. Ссылки на опубликованный комплект и протокол пилота приведены в конце статьи.
 
 ~~~powershell
 $modules = @(Get-CimInstance Win32_PhysicalMemory -ErrorAction Stop)

@@ -183,13 +183,13 @@ Edge:
 
 RouterOS connection tracking может удерживать connection-mark старого VPN.
 
-Проверка конкретного клиента:
+Сначала проверяем список сессий конкретного клиента. Пример рассчитан на IPv4 в формате `адрес:порт`. Перед удалением убедитесь, что формат совпадает и все найденные сессии можно прервать.
 
-    /ip firewall connection print detail     where src-address~"192.168.50.141"     and connection-mark=old-vpn-mark
+    /ip firewall connection print detail     where src-address~"^192[.]168[.]50[.]141:"     and connection-mark=old-vpn-mark
 
 Удалять лучше только его старые сессии:
 
-    /ip firewall connection remove     [find where src-address~"192.168.50.141"     and connection-mark=old-vpn-mark]
+    /ip firewall connection remove     [find where src-address~"^192[.]168[.]50[.]141:"     and connection-mark=old-vpn-mark]
 
 Не нужно сбрасывать весь conntrack роутера.
 

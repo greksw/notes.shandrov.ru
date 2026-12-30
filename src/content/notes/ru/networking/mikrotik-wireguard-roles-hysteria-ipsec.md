@@ -9,6 +9,7 @@ status: lab
 testedOn: ["RouterOS 7.24.6"]
 featured: false
 lang: ru
+translationKey: "networking/mikrotik-wireguard-roles-hysteria-ipsec"
 ---
 
 **WireGuard на MikroTik RouterOS 7: две группы доступа и маршрутизация через Hysteria**

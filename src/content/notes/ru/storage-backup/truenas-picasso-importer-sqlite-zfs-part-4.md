@@ -9,6 +9,7 @@ status: current
 testedOn: ["TrueNAS SCALE 25.10.8", "OpenZFS 2.3.9", "Python 3.11.9", "SQLite 3.40.1"]
 featured: false
 lang: ru
+translationKey: "storage-backup/truenas-picasso-importer-sqlite-zfs-part-4"
 ---
 
 В [первой части](/ru/notes/storage-backup/truenas-picasso-ez3d2009-pilot-part-1/) проверяли чтение исследований из центрального хранилища, во [второй](/ru/notes/storage-backup/truenas-picasso-ez3d2009-merged-dataset-part-2/) объединили локальные архивы, а в [третьей](/ru/notes/storage-backup/truenas-picasso-importer-production-part-3/) довели импорт до рабочего 3D в Picasso Viewer. Задача системы — принимать пакеты с рабочих станций, проверять DICOM и оригинальный файл проекта, исключать дубликаты и безопасно публиковать исследования в общем архиве.
