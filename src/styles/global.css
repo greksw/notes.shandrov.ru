@@ -41,11 +41,16 @@ h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.035em; }
 .card h3 { margin: 15px 0 10px; font-size: 1.25rem; line-height: 1.25; }
 .card p { margin: 0 0 18px; color: var(--muted); }
 .tag { border: 1px solid var(--line); padding: 3px 8px; border-radius: 999px; }
+main { overflow-wrap: anywhere; }
 .article { width: min(calc(100% - 40px), 820px); margin: 0 auto; padding: 72px 0 96px; }
 .article h1 { font-size: clamp(2.3rem, 6vw, 4.5rem); }
 .article h2 { margin-top: 2.3em; font-size: 1.7rem; }
 .article h3 { margin-top: 2em; }
 .article p, .article li { color: #c3ccd5; }
+.article .table-scroll { overflow-x: auto; }
+.article .table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.article table { overflow-wrap: normal; }
+.article th, .article td { padding: .4em .65em; vertical-align: top; }
 .article pre { overflow-x: auto; padding: 18px; border: 1px solid var(--line); border-radius: 8px; }
 .article code:not(pre code) { padding: .15em .35em; background: var(--panel-2); border-radius: 4px; }
 .article img { display: block; width: 100%; height: auto; margin: 30px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
