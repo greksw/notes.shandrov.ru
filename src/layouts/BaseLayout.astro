@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { searchMeta } from '../lib/searchMeta';
 
 interface Props {
   title: string;
@@ -10,8 +11,12 @@ interface Props {
   article?: { title: string; published: Date; updated: Date };
 }
 
-const { title, description, lang = 'en', alternateHref, noindex, article } = Astro.props;
+const { title: original, description: lead, lang = 'en', alternateHref, noindex, article } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const overrides = searchMeta[canonical.pathname];
+const title = overrides?.title ?? (article && original.length > 80 ? article.title : original);
+const description = overrides?.description ?? lead;
+const image = new URL('/social' + canonical.pathname + 'cover.png', Astro.site).href;
 const isRu = lang === 'ru';
 const homeHref = isRu ? '/ru/' : '/';
 const notesHref = isRu ? '/ru/notes/' : '/notes/';
@@ -29,7 +34,7 @@ const primary = article ? {
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { ...primary, description, inLanguage: lang, url: canonical.href },
+    { ...primary, image, description, inLanguage: lang, url: canonical.href },
     ...(article ? [{
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -64,7 +69,15 @@ const schema = {
         <meta property="og:url" content={canonical} />
         <meta property="og:type" content={article ? 'article' : 'website'} />
         <meta property="og:locale" content={isRu ? 'ru_RU' : 'en_US'} />
-        <meta name="twitter:card" content="summary" />
+        <meta property="og:site_name" content={isRu ? 'Технические заметки Tudor Shandrov' : 'Tudor Shandrov · Technical Notes'} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={title} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={image} />
+        <meta name="twitter:image:alt" content={title} />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         {article && <meta property="article:published_time" content={article.published.toISOString()} />}
