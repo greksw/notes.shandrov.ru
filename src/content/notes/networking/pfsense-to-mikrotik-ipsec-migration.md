@@ -29,6 +29,8 @@ The difficult part was not creating an IKEv2 peer. It was preserving the complet
 
 This is a reconstruction of the architecture and change method, not a verbatim pfSense export or a drop-in RouterOS script.
 
+The [multi-site network overview](https://shandrov.ru/en/projects/multi-site-infrastructure/) shows how the tunnels work alongside VLAN segmentation and redundant internet links.
+
 ## Sanitized reference topology
 
 ![Sanitized four-site hub-and-spoke IPsec topology](/images/notes/networking/ipsec-migration-topology.svg)

@@ -24,6 +24,8 @@ Prometheus file_sd
 
 В подтверждённом production inventory находится 19 SNMP-устройств на нескольких площадках. На момент проверки все 19 device targets и self-target самого exporter были `UP`.
 
+Для систем хранения набор метрик другой. В [проекте мониторинга двух NAS](https://shandrov.ru/projects/nas-monitoring/) показано, как свести показатели дисков, пулов и интерфейсов в одну панель Grafana.
+
 ## Подтверждённый baseline
 
 ```text

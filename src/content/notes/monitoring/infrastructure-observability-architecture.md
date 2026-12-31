@@ -32,6 +32,8 @@ No single collection method is ideal for every one of these systems. The practic
 
 This note documents the architecture used as the basis for a multi-site infrastructure observability platform. Product-specific implementation details are kept in separate runbooks.
 
+The [observability platform case study](https://shandrov.ru/en/projects/observability-platform/) summarizes the requirements and the outcome of the rollout.
+
 ## Operating model
 
 The platform follows a simple chain:

@@ -23,6 +23,8 @@ A client search in one large INBOX took roughly ten minutes. After indexing, the
 
 Server timings include `docker compose exec` and `doveadm search`. The original client measurement also included network and rendering time. We did not isolate cache warming.
 
+The [Mailcow FTS case study](https://shandrov.ru/en/projects/mailcow-fts/) compares search times before and after indexing.
+
 ## Verify FTS
 Dovecot can use ordinary caches for subjects and senders. Test IMAP SEARCH BODY or SEARCH TEXT in one folder with a known term that occurs in the body.
 
