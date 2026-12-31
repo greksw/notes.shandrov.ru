@@ -9,6 +9,7 @@ status: lab
 testedOn: ["RouterOS 7.x", "AlmaLinux", "sing-box"]
 featured: false
 lang: ru
+translationKey: "networking/mikrotik-ipsec-gre-sing-box-selective-vpn"
 ---
 
 **Дата:** 6 ноября 2026 года  

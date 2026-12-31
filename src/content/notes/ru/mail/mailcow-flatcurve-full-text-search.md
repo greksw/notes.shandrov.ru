@@ -9,6 +9,7 @@ status: current
 testedOn: ["Mailcow Dockerized", "Dovecot 2.3.21.1", "Docker Compose"]
 featured: false
 lang: ru
+translationKey: "mail/mailcow-flatcurve-full-text-search"
 ---
 
 На почтовом сервере с архивом около 1,6 ТБ поиск по телу письма в одном большом `INBOX` занимал около десяти минут. После включения Flatcurve и построения индекса тот же запрос вернул 77 совпадений за 0,519 секунды с учётом запуска `docker compose exec`. Поиск в общих «Входящих» из учётной записи получателя доступа вернул те же 77 совпадений за 0,311 секунды после отдельной индексации этого подключения.
