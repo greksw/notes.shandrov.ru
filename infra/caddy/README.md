@@ -1,3 +1,7 @@
+> This file is a single-site snippet. Never replace the shared Caddyfile with it.
+> Provide /var/log/caddy/seo owned by caddy with mode 0700 before validation.
+> Site deployments publish dist/ only. Review server changes separately.
+
 # Caddy candidate for notes.shandrov.ru
 
 This directory tracks the intended production configuration for the static notes site.

@@ -1,4 +1,12 @@
 notes.shandrov.ru {
+	log {
+		output file /var/log/caddy/seo/notes.json {
+			roll_size 50MiB
+			roll_keep 10
+			roll_keep_for 720h
+		}
+		format json
+	}
 	root * /srv/www/notes.shandrov.ru/current
 	encode zstd gzip
 
