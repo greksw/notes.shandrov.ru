@@ -47,7 +47,21 @@ No license has been selected yet.
 
 Run `npm ci` and `npm run build` with Node 24 and Python 3.10+.
 The final step checks generated HTML against the Astro sitemap, validates
-canonical URLs, H1, robots and reciprocal language links, and reports local
-directory links that need review. It publishes a direct `/sitemap.xml`
+canonical URLs, H1, robots and reciprocal language links, and rejects broken local
+directory links. It publishes a direct `/sitemap.xml`
 while preserving `/sitemap-index.xml` and `/sitemap-0.xml`.
 Only content with a documented modification date gets a lastmod value.
+
+## Search snippets and social cards
+
+Keep full article headings and introductions in Markdown. Optional localized
+overrides live in `src/lib/searchMeta.ts` and use the canonical pathname.
+Titles over 80 characters omit the author suffix on article pages. This is
+an editorial choice. No words are automatically cut from the article title.
+
+Run `npm run build` with Node 24, Python 3.10+ and DejaVu Sans installed.
+The post-build check uses Sharp to create 1200 × 630 PNG files under
+`dist/social/` for each indexed URL. Serve the built site with
+`npm run preview` to check them. Generated PNGs stay out of Git.
+The build checks article coverage in the localized catalog, RSS and sitemap,
+as well as social tags, JSON-LD, dates, breadcrumbs and internal directory links.
