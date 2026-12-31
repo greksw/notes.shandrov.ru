@@ -23,6 +23,8 @@ Prometheus file_sd
 
 The verified production inventory contains 19 SNMP device targets across several sites. At validation time all 19 device targets and the exporter self-target were `UP`.
 
+Storage systems expose different metrics. The [NAS monitoring project](https://shandrov.ru/en/projects/nas-monitoring/) shows how to bring disk, pool and interface metrics from two appliances into one Grafana dashboard.
+
 ## Verified baseline
 
 ```text

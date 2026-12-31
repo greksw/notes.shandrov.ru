@@ -29,6 +29,8 @@ translationKey: "networking/pfsense-to-mikrotik-ipsec-migration"
 
 Это восстановление архитектуры и методики перехода, а не дословный экспорт pfSense и не готовый скрипт для запуска на чужом роутере.
 
+В [обзоре сети нескольких площадок](https://shandrov.ru/projects/multi-site-infrastructure/) показано, как туннели сочетаются с сегментацией VLAN и резервированием интернет-каналов.
+
 ## Обезличенная топология
 
 ![Обезличенная топология IPsec из четырёх площадок](/images/notes/networking/ipsec-migration-topology.svg)

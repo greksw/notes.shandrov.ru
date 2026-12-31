@@ -12,7 +12,7 @@ lang: en
 translationKey: "storage-backup/truenas-picasso-importer-production-part-3"
 ---
 
-[Part 1](/notes/storage-backup/truenas-picasso-ez3d2009-pilot-part-1/) tested viewing studies from central storage. [Part 2](/ru/notes/storage-backup/truenas-picasso-ez3d2009-merged-dataset-part-2/) covered consolidation and verification of the local archives (in Russian). The next question was whether a clinician could add a **new** study and open it from the same shared archive.
+[Part 1](/notes/storage-backup/truenas-picasso-ez3d2009-pilot-part-1/) tested viewing studies from central storage. [Part 2](/notes/storage-backup/truenas-picasso-ez3d2009-merged-dataset-part-2/) covered consolidation and verification of the local archives. The next question was whether a clinician could add a **new** study and open it from the same shared archive.
 
 Two new packages made it all the way to a working 3D view in Picasso Viewer. One was submitted from PowerShell and the other from a desktop shortcut. A separate workstation verified automatic shortcut setup at Windows sign-in. These results cover the tested workflows and workstations.
 

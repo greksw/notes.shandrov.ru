@@ -22,6 +22,8 @@ translationKey: "windows/windows-server-2025-two-dc-ad-dns-rdp"
 
 Все значения ниже обезличены.
 
+В [проекте развёртывания инфраструктуры](https://shandrov.ru/projects/infrastructure-deployment/) показано, как службы каталога и DNS связаны с сетью, виртуализацией и резервным копированием.
+
 ## Эталонная архитектура
 
 | Компонент | Пример |

@@ -18,6 +18,8 @@ The pattern described here uses two domain controllers, AD-integrated DNS, a rev
 
 The values below are documentation examples. Replace the domain name, VLAN and IP addresses with values appropriate for the actual environment.
 
+The [infrastructure deployment case study](https://shandrov.ru/en/projects/infrastructure-deployment/) shows where directory services and DNS fit into the network, virtualization and backup design.
+
 ## Reference architecture
 
 Example layout:
