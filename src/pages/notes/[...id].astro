@@ -8,14 +8,14 @@ export async function getStaticPaths() {
   return notePaths('en');
 }
 
-const { note, alternateHref, related } = Astro.props;
+const { note, alternateHref, related, topicHref, project } = Astro.props;
 const { Content } = await render(note);
 ---
 
 <BaseLayout title={`${note.data.title} · Tudor Shandrov`} description={note.data.description} lang="en" alternateHref={alternateHref} article={note.data}>
   <article class="article">
     <a href="/notes/">← All notes</a>
-    <div class="eyebrow" style="margin-top:32px">{note.data.category}</div>
+    <div class="eyebrow" style="margin-top:32px"><a href={topicHref}>{note.data.category}</a></div>
     <h1>{note.data.title}</h1>
     <p class="lead">{note.data.description}</p>
     <div class="note-meta meta">
@@ -26,9 +26,10 @@ const { Content } = await render(note);
     {note.data.testedOn.length > 0 && <p class="notice"><strong>Tested on:</strong> {note.data.testedOn.join(' · ')}</p>}
     <Content />
     {related.length > 0 && (
-      <aside>
+      <aside data-related>
         <h2>Related notes</h2>
         <ul>{related.map(({ href, title }) => <li><a href={href}>{title}</a></li>)}</ul>
+        {project && <p>Project: <a href={project.href}>{project.title}</a></p>}
       </aside>
     )}
   </article>
