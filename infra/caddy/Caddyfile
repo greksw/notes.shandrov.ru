@@ -20,6 +20,10 @@ notes.shandrov.ru {
 		-Server
 	}
 
+	# Do not serve private files, even if copied into the release.
+	@private path_regexp private `(?i)(^|/)(\.(env|netrc|pypirc|npmrc|git|svn|hg|ssh|aws|docker|htpasswd|htaccess)($|[./~_-])|(secrets?\.json|credentials\.json|id_rsa|id_ed25519)($|[./~_-])|[^/]+\.(pem|p12|pfx|key|jks|kdbx|sql)($|[.~]))`
+	respond @private 404
+
 	file_server
 
 	handle_errors {
